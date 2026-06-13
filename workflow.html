@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bol-Pay | AI Workflow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Urdu:wght@400;700&family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .urdu { font-family: 'Noto Sans Urdu', serif; }
+        .ai-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(22, 163, 74, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+        .glow-green { box-shadow: 0 0 25px rgba(34, 197, 94, 0.3); }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .ledger-entry { animation: slideIn 0.5s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 p-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-green-600 text-white p-2 rounded-xl"><i class="fa-solid fa-microphone-lines"></i></div>
+                <h1 class="text-xl font-black tracking-tighter text-slate-800 underline decoration-green-500 decoration-4">BOL-PAY</h1>
+            </div>
+            <div class="hidden md:flex gap-6 text-xs font-bold uppercase tracking-widest text-slate-500">
+                <a href="index.html" class="hover:text-green-600">Home</a>
+                <a href="workflow.html" class="text-green-600">AI Workflow & Demo</a>
+                <a href="features.html" class="hover:text-green-600">Tech & Scaling</a>
+                <a href="archit.html" class="hover:text-green-600">Architecture</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-20 bg-slate-900 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-black text-center mb-16 uppercase tracking-[0.2em]">The 4-Step Pipeline (< 3 Secs)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                
+                <div class="bg-slate-800 rounded-3xl p-4 border border-slate-700 hover:border-blue-500 transition">
+                    <img src="D:\data\Desktop\bol_pay\Gemini_Generated_Image_cms0f1cms0f1cms0 (3).png" alt="Edge Processing" class="w-full rounded-2xl mb-4 shadow-lg border border-slate-600">
+                    <h4 class="font-bold text-lg mb-2 italic text-blue-400">1. The Ear (Edge)</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">faster-whisper filters bazaar noise & transcribes Roman Urdu directly on the device.</p>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl p-4 border border-slate-700 hover:border-cyan-500 transition">
+                    <img src="D:\data\Desktop\bol_pay\Gemini_Generated_Image_cms0f1cms0f1cms0 (2).png" alt="Cloud Bridge" class="w-full rounded-2xl mb-4 shadow-lg border border-slate-600">
+                    <h4 class="font-bold text-lg mb-2 italic text-cyan-400">2. The Bridge</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">The raw Roman Urdu string is securely transmitted across the cloud bridge.</p>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl p-4 border border-slate-700 hover:border-purple-500 transition">
+                    <img src="D:\data\Desktop\bol_pay\Gemini_Generated_Image_cms0f1cms0f1cms0 (1).png" alt="Cloud Processing NLU" class="w-full rounded-2xl mb-4 shadow-lg border border-slate-600">
+                    <h4 class="font-bold text-lg mb-2 italic text-purple-400">3. The Brain (Cloud)</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">Qalb-LLM extracts intent, creating a structured JSON payload for amounts and recipients.</p>
+                </div>
+
+                <div class="bg-slate-800 rounded-3xl p-4 border border-slate-700 hover:border-green-500 transition">
+                    <img src="D:\data\Desktop\bol_pay\Gemini_Generated_Image_cms0f1cms0f1cms0.png" alt="TTS Verification" class="w-full rounded-2xl mb-4 shadow-lg border border-slate-600">
+                    <h4 class="font-bold text-lg mb-2 italic text-green-400">4. Verification (TTS)</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">The system uses Text-to-Speech to read the action back, awaiting your voice confirmation.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section id="demo" class="py-20 px-6 bg-slate-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-black text-slate-800">Advanced Demo Console</h2>
+                <p class="text-slate-500">Experience the Full "Problem → Logic → Result" Journey</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-6 min-h-[600px]">
+                <div class="flex-1 bg-slate-900 rounded-[3rem] p-10 flex flex-col items-center justify-center relative border border-slate-800 shadow-2xl">
+                    <div class="absolute top-8 left-10 flex items-center gap-2">
+                        <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Engine Status: Monitoring Bazaar Noise</span>
+                    </div>
+
+                    <div id="mic-trigger" onclick="runAdvancedDemo()" class="w-40 h-40 bg-green-600 rounded-full flex items-center justify-center ai-pulse cursor-pointer hover:bg-green-500 transition-all active:scale-95 glow-green group">
+                        <i id="mic-icon" class="fa-solid fa-microphone-lines text-6xl text-white group-hover:scale-110 transition"></i>
+                    </div>
+                    
+                    <div class="mt-12 text-center space-y-4">
+                        <h2 id="engine-status" class="text-2xl font-light text-slate-300 italic">Tap to record <span class="text-green-400 font-bold">Bashir's payment</span></h2>
+                        <div class="p-4 bg-slate-800/50 rounded-2xl border border-slate-700 text-slate-400 max-w-sm mx-auto">
+                            <p class="urdu text-2xl mb-1 text-slate-200">"بشیر کو 1200 بھیج دو اور لکھ لو کہ مرغی کے پیسے ہیں"</p>
+                            <p class="text-xs">"Bashir ko 1200 bhej do aur likh lo ke ye murghi ke paise hain."</p>
+                        </div>
+                    </div>
+
+                    <div id="brain-view" class="mt-12 flex gap-4 w-full opacity-30 transition-opacity">
+                        <div class="flex-1 bg-slate-800 p-4 rounded-2xl border-t-4 border-blue-500 shadow-lg">
+                            <p class="text-[9px] text-blue-400 font-black uppercase tracking-widest">ASR Transcript</p>
+                            <p id="transcript-text" class="text-xs mt-1 text-slate-300 font-medium">---</p>
+                        </div>
+                        <div class="flex-1 bg-slate-800 p-4 rounded-2xl border-t-4 border-purple-500 shadow-lg">
+                            <p class="text-[9px] text-purple-400 font-black uppercase tracking-widest">AI Intent</p>
+                            <p id="intent-text" class="text-xs mt-1 text-slate-300 font-medium">---</p>
+                        </div>
+                        <div class="flex-1 bg-slate-800 p-4 rounded-2xl border-t-4 border-green-500 shadow-lg">
+                            <p class="text-[9px] text-green-400 font-black uppercase tracking-widest">Biometric Shield</p>
+                            <div id="bio-status" class="text-xs mt-1 text-slate-300 font-medium flex items-center gap-1">
+                                <i class="fa-solid fa-lock-open opacity-50"></i> PENDING
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-[380px] bg-white rounded-[3rem] p-8 text-slate-900 shadow-2xl flex flex-col">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="text-2xl font-black">Digital Khata</h3>
+                        <span class="text-[10px] bg-slate-100 text-slate-500 px-3 py-1 rounded-full font-bold">LIVE SYNC</span>
+                    </div>
+
+                    <div class="space-y-4 flex-1 overflow-y-auto pr-2" id="ledger-entries">
+                        <div class="p-5 bg-red-50 rounded-3xl border-l-8 border-red-500 ledger-entry">
+                            <div class="flex justify-between font-bold text-lg mb-1">
+                                <span>Malik Sab (Milk)</span>
+                                <span class="text-red-600">- 5,000</span>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+                                <span>Cleared via Raast ID: 8821</span>
+                                <i class="fa-solid fa-check-double text-green-500"></i>
+                            </div>
+                        </div>
+                        <div class="p-5 bg-slate-50 rounded-3xl border-l-8 border-slate-300 opacity-60">
+                            <div class="flex justify-between font-bold text-lg">
+                                <span>Zia Bakery</span>
+                                <span class="text-slate-400">+ 12,500</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 mt-1 uppercase">Pending Confirmation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/95 z-[100] hidden items-center justify-center p-6 backdrop-blur-xl">
+        <div class="bg-white w-full max-w-sm rounded-[3.5rem] p-10 text-center shadow-2xl slide-up">
+            <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-8 text-4xl shadow-inner">
+                <i class="fa-solid fa-microphone-lines"></i>
+            </div>
+            <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-3">Safety Confirmation Loop</p>
+            <h4 class="text-2xl font-bold italic mb-8">"Bashir Poultry walay ko 1200 bhej raha hoon. 'Murghi' likh dun?"</h4>
+            <div class="flex flex-col gap-4">
+                <button onclick="executeAdvancedDemo()" class="w-full py-5 bg-green-600 text-white rounded-3xl font-black shadow-xl shadow-green-200 transition transform active:scale-95">JI, CONFIRM HAI!</button>
+                <button onclick="closeModal()" class="w-full py-4 bg-slate-100 text-slate-400 rounded-3xl font-bold hover:bg-slate-200 transition">NAA, ROK DO</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function runAdvancedDemo() {
+            const status = document.getElementById('engine-status');
+            const mic = document.getElementById('mic-trigger');
+            const brainView = document.getElementById('brain-view');
+            
+            status.innerText = "Isolating Voice Print...";
+            mic.classList.add('bg-red-500', 'animate-pulse');
+            mic.classList.remove('bg-green-600');
+            brainView.classList.remove('opacity-30');
+
+            setTimeout(() => {
+                document.getElementById('transcript-text').innerText = "Bashir... 1200... Murghi...";
+                status.innerText = "Mapping Dialect (Roman Urdu)...";
+
+                setTimeout(() => {
+                    document.getElementById('intent-text').innerText = "PAYMENT (1200) + INVENTORY (Poultry)";
+                    status.innerText = "Verifying Biometric Frequency...";
+                    
+                    setTimeout(() => {
+                        document.getElementById('bio-status').innerHTML = '<i class="fa-solid fa-shield-check text-green-500"></i> MATCHED ✓';
+                        status.innerText = "Voice Print Verified";
+                        
+                        setTimeout(() => {
+                            document.getElementById('confirm-modal').classList.remove('hidden');
+                            document.getElementById('confirm-modal').classList.add('flex');
+                        }, 800);
+                    }, 1200);
+                }, 1000);
+            }, 1500);
+        }
+
+        function executeAdvancedDemo() {
+            closeModal();
+            const ledger = document.getElementById('ledger-entries');
+            const newCard = document.createElement('div');
+            newCard.className = "p-5 bg-green-50 rounded-3xl border-l-8 border-green-500 ledger-entry shadow-sm mb-4";
+            newCard.innerHTML = `
+                <div class="flex justify-between font-bold text-lg mb-1">
+                    <span>Bashir (Poultry)</span>
+                    <span class="text-green-600">+ 1,200</span>
+                </div>
+                <div class="flex justify-between items-center text-[10px] text-green-700 font-bold uppercase tracking-widest">
+                    <span>Voice Log Saved 🔊</span>
+                    <i class="fa-solid fa-waveform-lines animate-pulse"></i>
+                </div>
+            `;
+            ledger.prepend(newCard);
+            document.getElementById('engine-status').innerHTML = "TRANSACTION SUCCESS <span class='text-green-600'>(Raast ID: 8829)</span>";
+        }
+
+        function closeModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            document.getElementById('confirm-modal').classList.remove('flex');
+            const mic = document.getElementById('mic-trigger');
+            mic.classList.add('bg-green-600');
+            mic.classList.remove('bg-red-500', 'animate-pulse');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bol-Pay | Architecture Simulation</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Modern Dark Mode SaaS CSS */
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --accent: #22c55e; /* Neon Green */
+            --accent-glow: rgba(34, 197, 94, 0.4);
+            --cloud: #0ea5e9; /* Cyan */
+            --cloud-glow: rgba(14, 165, 233, 0.4);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, sans-serif; }
+
+        /* Added !important to ensure Tailwind preflight doesn't override the dark background */
+        body { background-color: var(--bg-main) !important; color: var(--text-main) !important; line-height: 1.6; }
+
+        .dashboard-header { text-align: center; margin-bottom: 3rem; margin-top: 3rem; }
+        .dashboard-header h1 { font-size: 2.5rem; letter-spacing: -1px; margin-bottom: 0.5rem; }
+        .dashboard-header p { color: var(--text-muted); font-size: 1.1rem; }
+        .badge { display: inline-block; background: #334155; color: #cbd5e1; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+
+        /* Workflow Container */
+        .workflow-container { display: flex; flex-direction: column; align-items: center; max-width: 1000px; margin: 0 auto; gap: 2rem; padding: 0 2rem 4rem 2rem; }
+
+        @media(min-width: 768px) {
+            .workflow-container { flex-direction: row; align-items: stretch; justify-content: space-between; }
+        }
+
+        /* Node Styles */
+        .node { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; width: 100%; text-align: center; position: relative; transition: all 0.3s ease; }
+        .node h3 { margin-bottom: 1rem; font-size: 1.2rem; }
+        
+        .node.edge { border-top: 4px solid var(--accent); }
+        .node.cloud { border-top: 4px solid var(--cloud); }
+
+        /* The Mic Button */
+        .mic-btn { background: var(--accent); color: #000; border: none; width: 80px; height: 80px; border-radius: 50%; font-size: 2rem; cursor: pointer; transition: transform 0.2s; box-shadow: 0 0 20px var(--accent-glow); margin-bottom: 1rem; }
+        .mic-btn:hover { transform: scale(1.05); }
+        .mic-btn.recording { animation: pulse-green 1.5s infinite; background: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.5); }
+
+        /* Connecting Lines */
+        .connection { display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; }
+        @media(min-width: 768px) { .connection { width: 50px; height: auto; } }
+        .line { background: var(--border); width: 4px; height: 100%; border-radius: 2px; position: relative; overflow: hidden; }
+        @media(min-width: 768px) { .line { width: 100%; height: 4px; } }
+        
+        .data-packet { position: absolute; top: 0; left: 0; background: var(--cloud); width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s; }
+        .data-packet.active { opacity: 1; animation: flow 1s linear infinite; }
+
+        /* Terminals */
+        .terminal { background: #000; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; text-align: left; font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent); min-height: 100px; overflow-y: auto; margin-top: 1rem; }
+        .terminal-cloud { color: var(--cloud); min-height: 200px; }
+
+        /* Status & Feedback */
+        .status-text { font-size: 0.85rem; color: var(--text-muted); font-weight: bold; text-transform: uppercase; margin-top: 1rem; min-height: 20px; }
+        .speaker-icon { font-size: 2rem; color: var(--text-muted); transition: color 0.3s; margin-top: 1rem; display: block; }
+        .speaker-icon.speaking { color: var(--accent); animation: pulse-green 1s infinite; }
+
+        /* Animations */
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+            70% { box-shadow: 0 0 0 20px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        @keyframes flow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .glow-edge { box-shadow: 0 0 30px var(--accent-glow); border-color: var(--accent); }
+        .glow-cloud { box-shadow: 0 0 30px var(--cloud-glow); border-color: var(--cloud); }
+
+    </style>
+</head>
+<body>
+    
+    <nav class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 p-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-green-600 text-white p-2 rounded-xl"><i class="fa-solid fa-microphone-lines"></i></div>
+                <h1 class="text-xl font-black tracking-tighter text-white underline decoration-green-500 decoration-4">BOL-PAY</h1>
+            </div>
+            <div class="hidden md:flex gap-6 text-xs font-bold uppercase tracking-widest text-slate-400">
+                <a href="index.html" class="hover:text-green-500 transition">Home</a>
+                <a href="workflow.html" class="hover:text-green-500 transition">AI Workflow & Demo</a>
+                <a href="features.html" class="hover:text-green-500 transition">Tech & Scaling</a>
+                <a href="archit.html" class="text-green-500">Architecture</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-header">
+        <span class="badge">System Architecture Simulation</span>
+        <h1>Bol-Pay Data Pipeline</h1>
+        <p>Real-time visualization of Local vs. Cloud processing</p>
+    </div>
+    <div class="max-w-5xl mx-auto px-6 mb-12">
+        <div class="bg-slate-800 p-2 rounded-3xl border border-slate-700 shadow-2xl">
+            <img src="D:\data\Desktop\bol_pay\Gemini_Generated_Image_wbd42hwbd42hwbd4.png" alt="System Architecture Diagram" class="w-full rounded-2xl opacity-90 hover:opacity-100 transition">
+        </div>
+    </div>
+
+    <div class="workflow-container">
+        
+        <div class="node edge" id="node-edge">
+            <h3>📱 Edge: Local Device</h3>
+            <button class="mic-btn" id="mic-trigger" onclick="runSimulation()">🎙️</button>
+            <p style="font-size: 0.9rem;">Offline Whisper ASR</p>
+            <div class="status-text" id="status-edge">Ready</div>
+            <div class="terminal" id="term-edge">
+                // Raw transcription will appear here...
+            </div>
+        </div>
+
+        <div class="connection">
+            <div class="line">
+                <div class="data-packet" id="data-bridge"></div>
+            </div>
+        </div>
+
+        <div class="node cloud" id="node-cloud">
+            <h3>☁️ Cloud: NLU Engine</h3>
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🧠</div>
+            <p style="font-size: 0.9rem;">Qalb-LLM Intent Parser</p>
+            <div class="status-text" id="status-cloud">Awaiting Payload...</div>
+            <div class="terminal terminal-cloud" id="term-cloud">
+                // JSON payload will appear here...
+            </div>
+        </div>
+
+        <div class="connection">
+            <div class="line">
+                <div class="data-packet" id="data-bridge-2" style="background: var(--accent);"></div>
+            </div>
+        </div>
+
+        <div class="node edge" id="node-exec">
+            <h3>🛡️ Verification Loop</h3>
+            <div class="speaker-icon" id="speaker-icon">🔊</div>
+            <p style="font-size: 0.9rem; margin-top: 1rem;">Browser Text-to-Speech</p>
+            <div class="status-text" id="status-exec">Awaiting Confirmation...</div>
+            <div class="terminal" id="term-exec" style="color: #fff;">
+                // Action status...
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Check for TTS Support
+        const synth = window.speechSynthesis;
+
+        function runSimulation() {
+            // Reset UI
+            document.getElementById('term-edge').innerText = "// Processing audio locally...";
+            document.getElementById('term-cloud').innerText = "// Waiting...";
+            document.getElementById('term-exec').innerText = "// Awaiting...";
+            document.getElementById('data-bridge').classList.remove('active');
+            document.getElementById('data-bridge-2').classList.remove('active');
+            
+            const mic = document.getElementById('mic-trigger');
+            const nodeEdge = document.getElementById('node-edge');
+            const nodeCloud = document.getElementById('node-cloud');
+            const nodeExec = document.getElementById('node-exec');
+
+            // 1. Edge Processing (Simulate Local Transcription)
+            mic.classList.add('recording');
+            nodeEdge.classList.add('glow-edge');
+            document.getElementById('status-edge').innerText = "Isolating Voice (Offline)...";
+
+            setTimeout(() => {
+                mic.classList.remove('recording');
+                document.getElementById('status-edge').innerText = "Transcription Complete";
+                
+                // Typing effect for Edge Terminal
+                const rawText = '"Malik Sab ko 5000 bhej do."';
+                typeWriter('term-edge', `> ${rawText}`, () => {
+                    
+                    // 2. Data Bridge to Cloud
+                    document.getElementById('data-bridge').classList.add('active');
+                    nodeEdge.classList.remove('glow-edge');
+                    nodeCloud.classList.add('glow-cloud');
+                    document.getElementById('status-cloud').innerText = "Parsing Intent via LLM...";
+
+                    setTimeout(() => {
+                        // 3. Cloud Processing (JSON Generation)
+                        document.getElementById('data-bridge').classList.remove('active');
+                        document.getElementById('status-cloud').innerText = "JSON Generated";
+                        
+                        const jsonPayload = {
+                            "status": "success",
+                            "action": "SEND_MONEY",
+                            "recipient": {
+                                "name": "Malik Sab",
+                                "matched_khata_id": "8821"
+                            },
+                            "amount_pkr": 5000,
+                            "confidence_score": 0.98
+                        };
+
+                        typeWriter('term-cloud', JSON.stringify(jsonPayload, null, 2), () => {
+                            
+                            // 4. Verification Loop (TTS Trigger)
+                            document.getElementById('data-bridge-2').classList.add('active');
+                            nodeCloud.classList.remove('glow-cloud');
+                            nodeExec.classList.add('glow-edge');
+                            document.getElementById('status-exec').innerText = "Executing Safety Loop...";
+
+                            setTimeout(() => {
+                                document.getElementById('data-bridge-2').classList.remove('active');
+                                document.getElementById('term-exec').innerText = "> Initiating Audio Prompt...";
+                                document.getElementById('speaker-icon').classList.add('speaking');
+                                
+                                speakConfirmation("Malik Sab ko five thousand rupees bhejein? Confirm karein.", () => {
+                                    document.getElementById('speaker-icon').classList.remove('speaking');
+                                    document.getElementById('status-exec').innerText = "Awaiting User Input (Yes/No)";
+                                    document.getElementById('term-exec').innerHTML = "> Prompt spoken.<br>> System paused for verification.";
+                                    setTimeout(() => { nodeExec.classList.remove('glow-edge'); }, 1000);
+                                });
+
+                            }, 800);
+                        });
+                    }, 1500);
+                });
+            }, 1500);
+        }
+
+        // Helper: Terminal Typing Effect
+        function typeWriter(elementId, text, callback) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = '';
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 15); // typing speed
+                } else {
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        // Helper: Text-to-Speech
+        function speakConfirmation(text, callback) {
+            if (synth.speaking) {
+                console.error('speechSynthesis.speaking');
+                return;
+            }
+            if (text !== '') {
+                const utterThis = new SpeechSynthesisUtterance(text);
+                
+                // Try to find a Hindi/Indian/Pakistani voice for better accent, otherwise use default
+                const voices = synth.getVoices();
+                const preferredVoice = voices.find(voice => voice.lang.includes('hi-IN') || voice.lang.includes('ur-PK') || voice.lang.includes('en-IN'));
+                
+                if (preferredVoice) {
+                    utterThis.voice = preferredVoice;
+                }
+                
+                utterThis.pitch = 1;
+                utterThis.rate = 0.9; // Slightly slower for clarity
+                
+                utterThis.onend = function (event) {
+                    if(callback) callback();
+                };
+                
+                synth.speak(utterThis);
+            }
+        }
+    </script>
+</body>
+</html>
